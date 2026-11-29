@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="概率论与数理统计研讨课：蒙特卡洛可靠性评估与置信区间交互仿真">
+  <title>从随机模拟到区间推断｜概率统计研讨课</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="page-glow page-glow-a" aria-hidden="true"></div>
+  <div class="page-glow page-glow-b" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#overview" data-scroll="overview" aria-label="返回总览">
+      <span class="brand-mark">P</span>
+      <span class="brand-copy">
+        <strong>概率统计研讨课</strong>
+        <small>随机模拟 · 区间推断</small>
+      </span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#overview" data-scroll="overview">总览</a>
+      <a href="#topic1" data-scroll="topic1">专题一</a>
+      <a href="#topic3" data-scroll="topic3">专题三</a>
+      <a href="#conclusion" data-scroll="conclusion">总结</a>
+      <button class="button button-small button-primary" id="presentBtn" type="button">
+        <span class="present-icon" aria-hidden="true"></span>
+        演示模式
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero section-shell" id="overview" data-present-step="0">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> 第三单元 · 极限定理与统计推断</div>
+        <h1>从随机模拟<br><em>到区间推断</em></h1>
+        <p class="hero-lead">
+          用随机试验估计复杂积分，用覆盖实验理解置信区间。
+          两个专题，一条关于“不确定性如何被量化”的工程统计主线。
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#mc-lab" data-scroll="mc-lab">开始仿真实验</a>
+          <a class="button button-ghost" href="#web-map" data-scroll="web-map">查看演示动线</a>
+        </div>
+        <dl class="hero-stats">
+          <div>
+            <dt>专题一</dt>
+            <dd>Monte Carlo</dd>
+          </div>
+          <div>
+            <dt>专题三</dt>
+            <dd>χ² 区间</dd>
+          </div>
+          <div>
+            <dt>材料样本</dt>
+            <dd>n = 16</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="orbit orbit-1"></div>
+        <div class="orbit orbit-2"></div>
+        <div class="hero-dot dot-1"></div>
+        <div class="hero-dot dot-2"></div>
+        <div class="hero-dot dot-3"></div>
+        <div class="hero-panel">
+          <div class="hero-panel-head">
+            <span>RANDOM PROCESS</span>
+            <span class="status-live"><i></i> RUNNING</span>
+          </div>
+          <svg viewBox="0 0 520 260" role="img" aria-label="蒙特卡洛随机点与置信区间示意">
+            <defs>
+              <linearGradient id="curveFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#28d7c5" stop-opacity=".46"/>
+                <stop offset="1" stop-color="#28d7c5" stop-opacity=".03"/>
+              </linearGradient>
+              <linearGradient id="heroStroke" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#4be4d2"/>
+                <stop offset="1" stop-color="#72a7ff"/>
+              </linearGradient>
+            </defs>
+            <g opacity=".14" stroke="#a9c5f7">
+              <path d="M35 35V220M35 220H490M35 128H490M146 35V220M258 35V220M370 35V220M482 35V220"/>
+            </g>
+            <path d="M35 190 C88 190 86 82 155 90 S235 180 292 152 S392 74 490 126 V220 H35Z" fill="url(#curveFill)"/>
+            <path d="M35 190 C88 190 86 82 155 90 S235 180 292 152 S392 74 490 126" fill="none" stroke="url(#heroStroke)" stroke-width="3"/>
+            <g fill="#55e4d4">
+              <circle cx="72" cy="157" r="3"/><circle cx="102" cy="177" r="3"/><circle cx="127" cy="116" r="3"/>
+              <circle cx="151" cy="132" r="3"/><circle cx="182" cy="94" r="3"/><circle cx="208" cy="156" r="3"/>
+              <circle cx="238" cy="132" r="3"/><circle cx="264" cy="171" r="3"/><circle cx="296" cy="132" r="3"/>
+              <circle cx="331" cy="112" r="3"/><circle cx="365" cy="97" r="3"/><circle cx="401" cy="103" r="3"/>
+              <circle cx="438" cy="114" r="3"/><circle cx="468" cy="124" r="3"/>
+            </g>
+            <g fill="#f4b85a" opacity=".88">
+              <circle cx="89" cy="72" r="2.5"/><circle cx="174" cy="63" r="2.5"/><circle cx="246" cy="82" r="2.5"/>
+              <circle cx="309" cy="74" r="2.5"/><circle cx="382" cy="54" r="2.5"/><circle cx="453" cy="70" r="2.5"/>
+            </g>
+          </svg>
+          <div class="hero-interval">
+            <span class="interval-dot"></span>
+            <div><small>95% 区间覆盖实验</small><strong>不确定性可视化</strong></div>
+            <span class="hero-progress"><i></i></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-routes" id="web-map">
+        <a class="route-card route-one" href="#topic1" data-scroll="topic1">
+          <span class="route-index">01</span>
+          <div>
+            <small>航空发动机叶片可靠性</small>
+            <h2>大数定律 → 蒙特卡洛</h2>
+            <p>投点动画、累计估计、寿命区间概率与误差分析</p>
+          </div>
+          <span class="route-arrow">↗</span>
+        </a>
+        <a class="route-card route-three" href="#topic3" data-scroll="topic3">
+          <span class="route-index">03</span>
+          <div>
+            <small>自动机床零件长度的方差估计</small>
+            <h2>χ² 分布 → 置信区间</h2>
+            <p>覆盖率实验、已知均值检验、最短区间与样本量</p>
+          </div>
+          <span class="route-arrow">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section-shell topic-section" id="topic1" data-present-step="1">
+      <div class="section-heading">
+        <div>
+          <span class="section-number">专题一</span>
+          <h2>概率，可以用随机试验“数”出来</h2>
+        </div>
+        <span class="section-tag">Monte Carlo / Reliability</span>
+      </div>
+
+      <div class="concept-grid topic1-concepts" data-present-step="2">
+        <article class="context-card">
+          <span class="mini-label">工程背景</span>
+          <h3>复杂寿命分布下的可靠性</h3>
+          <p>
+            叶片寿命 <i>X</i> 受材料缺陷、载荷谱和加工误差共同影响。概率密度 <i>f</i>(<i>x</i>)
+            难以解析表达，但有限元仿真与台架试验可以提供大量样本。
+          </p>
+          <div class="spec-row">
+            <div><small>失效区间</small><strong>[0, 1] 千小时</strong></div>
+            <div><small>任务区间</small><strong>[a, b] 千小时</strong></div>
+          </div>
+        </article>
+
+        <article class="formula-card">
+          <span class="mini-label">核心等价关系</span>
+          <div class="formula-main">
+            <span>P(a ≤ X ≤ b)</span>
+            <strong>=</strong>
+            <span class="integral">∫<sub>a</sub><sup>b</sup> f(x) dx</span>
+          </div>
+          <p>概率就是曲线下面积。随机模拟把“积分问题”转换成“大量独立伯努利试验的频率问题”。</p>
+          <div class="formula-chips">
+            <span>独立样本</span>
+            <span>频率稳定</span>
+            <span>误差可量化</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="theory-strip" data-present-step="3">
+        <div class="theory-step">
+          <span>1</span>
+          <div><strong>生成随机点</strong><p>U 与 V 独立服从 U(0,1)</p></div>
+        </div>
+        <div class="theory-connector"></div>
+        <div class="theory-step">
+          <span>2</span>
+          <div><strong>判断落点</strong><p>定义 Y = 1{V ≤ f(U)}</p></div>
+        </div>
+        <div class="theory-connector"></div>
+        <div class="theory-step">
+          <span>3</span>
+          <div><strong>大数定律</strong><p>命中频率 → 曲线下面积</p></div>
+        </div>
+        <div class="theory-connector"></div>
+        <div class="theory-step">
+          <span>4</span>
+          <div><strong>置信误差</strong><p>误差量级 O(1/√n)</p></div>
+        </div>
+      </div>
+
+      <div class="lab-shell" id="mc-lab" data-present-step="4">
+        <div class="lab-head">
+          <div>
+            <span class="mini-label">交互实验 01</span>
+            <h3>随机投点与积分收敛</h3>
+          </div>
+          <div class="lab-state">
+            <span class="pulse-dot"></span>
+            <span id="mcStatus">等待运行</span>
+          </div>
+        </div>
+
+        <div class="lab-layout">
+          <aside class="control-panel">
+            <label class="field">
+              <span>示意曲线</span>
+              <select id="curveSelect">
+                <option value="doublePeak">双峰型</option>
+                <option value="wave">多波动型</option>
+                <option value="skew">偏斜上升型</option>
+              </select>
+            </label>
+            <div class="range-pair">
+              <label class="field">
+                <span>积分下限 a <output id="mcAValue">0.20</output></span>
+                <input id="mcA" type="range" min="0" max="0.9" step="0.01" value="0.20">
+              </label>
+              <label class="field">
+                <span>积分上限 b <output id="mcBValue">0.80</output></span>
+                <input id="mcB" type="range" min="0.1" max="1" step="0.01" value="0.80">
+              </label>
+            </div>
+            <label class="field">
+              <span>模拟次数 n <output id="mcNValue">12,000</output></span>
+              <input id="mcN" type="range" min="500" max="50000" step="500" value="12000">
+            </label>
+            <div class="button-row">
+              <button class="button button-primary" id="mcRun" type="button">运行实验</button>
+              <button class="button button-ghost" id="mcReset" type="button">重置</button>
+            </div>
+            <p class="control-note" id="mcCurveNote">双峰曲线用于展示随机点在不同高度区间内的命中差异。</p>
+          </aside>
+
+          <div class="canvas-stage">
+            <canvas id="mcCanvas" aria-label="蒙特卡洛随机投点图"></canvas>
+            <div class="canvas-legend">
+              <span><i class="legend-hit"></i>命中</span>
+              <span><i class="legend-miss"></i>未命中</span>
+              <span><i class="legend-target"></i>目标区间</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-grid" aria-live="polite">
+          <div class="metric-card metric-primary">
+            <span>蒙特卡洛估计</span>
+            <strong id="mcEstimate">—</strong>
+            <small>曲线下方面积</small>
+          </div>
+          <div class="metric-card">
+            <span>数值参考值</span>
+            <strong id="mcExact">—</strong>
+            <small>高密度梯形积分</small>
+          </div>
+          <div class="metric-card">
+            <span>绝对误差</span>
+            <strong id="mcError">—</strong>
+            <small id="mcHitCount">命中 0 / 0</small>
+          </div>
+          <div class="metric-card">
+            <span>95% 误差半宽</span>
+            <strong id="mcMargin">—</strong>
+            <small>1.96 × 标准误</small>
+          </div>
+        </div>
+
+        <div class="chart-inset">
+          <div class="chart-copy">
+            <span class="mini-label">运行轨迹</span>
+            <h4>估计值如何趋于稳定</h4>
+            <p>阴影带表示随样本量更新的近似 95% 误差范围。样本越多，波动通常越窄。</p>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="mcConvergenceCanvas" aria-label="蒙特卡洛累计估计收敛图"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-shell reliability-shell" id="reliability-lab" data-present-step="5">
+        <div class="lab-head">
+          <div>
+            <span class="mini-label">交互实验 02</span>
+            <h3>从复杂寿命样本估计区间概率</h3>
+          </div>
+          <span class="notice-pill">合成 Weibull 数据 · 仅作方法演示</span>
+        </div>
+        <div class="lab-layout reliability-layout">
+          <aside class="control-panel">
+            <p class="control-intro">
+              直接对寿命样本进行计数，比解析求解 <i>f</i>(<i>x</i>) 更适合复杂工程模型。调整任务区间，观察概率估计如何变化。
+            </p>
+            <div class="range-pair">
+              <label class="field">
+                <span>任务下限 <output id="reliabilityLowerValue">5.0</output></span>
+                <input id="reliabilityLower" type="range" min="0.5" max="9" step="0.1" value="5">
+              </label>
+              <label class="field">
+                <span>任务上限 <output id="reliabilityUpperValue">8.0</output></span>
+                <input id="reliabilityUpper" type="range" min="1" max="12" step="0.1" value="8">
+              </label>
+            </div>
+            <label class="field">
+              <span>样本容量</span>
+              <select id="reliabilityN">
+                <option value="1000">1,000</option>
+                <option value="10000" selected>10,000</option>
+                <option value="50000">50,000</option>
+              </select>
+            </label>
+            <button class="button button-primary" id="reliabilityRun" type="button">重新抽样</button>
+            <div class="mini-facts">
+              <div><small>形状参数</small><strong>k = 2.2</strong></div>
+              <div><small>尺度参数</small><strong>λ = 4.5</strong></div>
+            </div>
+          </aside>
+          <div class="canvas-stage">
+            <canvas id="reliabilityCanvas" aria-label="寿命样本直方图与任务区间"></canvas>
+          </div>
+        </div>
+        <div class="metrics-grid compact-metrics" aria-live="polite">
+          <div class="metric-card metric-primary">
+            <span>区间概率估计</span>
+            <strong id="reliabilityEstimate">—</strong>
+            <small>落入任务区间的样本比例</small>
+          </div>
+          <div class="metric-card">
+            <span>理论参考值</span>
+            <strong id="reliabilityExact">—</strong>
+            <small>Weibull 分布精确概率</small>
+          </div>
+          <div class="metric-card">
+            <span>95% 误差半宽</span>
+            <strong id="reliabilityMargin">—</strong>
+            <small>基于伯努利标准误</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="insight-grid" data-present-step="6">
+        <article class="insight-card">
+          <span class="insight-icon">√n</span>
+          <div>
+            <h3>误差按 <i>O</i>(1/√<i>n</i>) 收敛</h3>
+            <p>误差减半，样本量约需增加四倍。网页中的轨迹和误差半宽可以直接验证这一规律。</p>
+          </div>
+        </article>
+        <article class="insight-card">
+          <span class="insight-icon">d</span>
+          <div>
+            <h3>高维问题中保持方法简单</h3>
+            <p>传统网格积分可能面临“维数灾难”；蒙特卡洛的误差主要由样本量和响应方差决定。</p>
+          </div>
+        </article>
+        <article class="insight-card">
+          <span class="insight-icon">≠</span>
+          <div>
+            <h3>随机误差不等于模型误差</h3>
+            <p>蒙特卡洛能降低抽样波动，却不能自动修正错误的材料模型、载荷假设或有限元近似。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-shell topic-section topic3-section" id="topic3" data-present-step="7">
+      <div class="section-heading">
+        <div>
+          <span class="section-number">专题三</span>
+          <h2>区间不是答案，而是不确定性的语言</h2>
+        </div>
+        <span class="section-tag">χ² Confidence Interval</span>
+      </div>
+
+      <div class="concept-grid topic3-concepts" data-present-step="8">
+        <article class="coverage-definition">
+          <span class="mini-label">正确理解 95% 置信区间</span>
+          <p class="large-quote">
+            重复抽样并按照同一方法构造区间，<em>长期约 95% 的区间会覆盖真实参数。</em>
+          </p>
+          <div class="contrast-list">
+            <div><span>区间随机</span><p>每次抽样都会得到不同端点和宽度</p></div>
+            <div><span>参数固定</span><p>真实参数未知，但不会随抽样跳动</p></div>
+          </div>
+        </article>
+        <article class="pivot-card">
+          <span class="mini-label">均值已知时的枢轴量</span>
+          <div class="formula-main vertical-formula">
+            <span>Q<sub>0</sub> =</span>
+            <span class="fraction">
+              <b>Σ(X<sub>i</sub> − μ<sub>0</sub>)²</b>
+              <b>σ²</b>
+            </span>
+            <span>~ χ²(n)</span>
+          </div>
+          <p>使用给定均值 <i>μ</i><sub>0</sub>=13，不估计样本均值，因此自由度为样本容量 <i>n</i>=16。</p>
+        </article>
+      </div>
+
+      <div class="lab-shell" id="coverage-lab" data-present-step="9">
+        <div class="lab-head">
+          <div>
+            <span class="mini-label">交互实验 03</span>
+            <h3>让“95% 覆盖率”真正发生</h3>
+          </div>
+          <button class="button button-ghost button-small" id="coverageRun" type="button">重新模拟 1,000 次</button>
+        </div>
+        <div class="lab-layout coverage-layout">
+          <aside class="control-panel">
+            <p class="control-intro">
+              从 <i>N</i>(0,1) 重复抽样。每个区间由样本均值和已知标准差构造，绿色表示覆盖真值 0。
+            </p>
+            <label class="field">
+              <span>每次抽样的样本量 n</span>
+              <select id="coverageN">
+                <option value="5">5</option>
+                <option value="10">10</option>
+                <option value="20" selected>20</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>置信水平</span>
+              <select id="coverageConfidence">
+                <option value="0.80">80%</option>
+                <option value="0.90">90%</option>
+                <option value="0.95" selected>95%</option>
+                <option value="0.99">99%</option>
+              </select>
+            </label>
+            <div class="coverage-score">
+              <small>实际覆盖率</small>
+              <strong id="coverageValue">—</strong>
+              <span id="coverageDelta">—</span>
+            </div>
+            <p class="control-note">图中显示前 64 个区间，指标统计全部 1,000 次实验。</p>
+          </aside>
+          <div class="canvas-stage tall-stage">
+            <canvas id="coverageCanvas" aria-label="重复抽样置信区间覆盖图"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-shell data-lab" id="data-ci-lab" data-present-step="10">
+        <div class="lab-head">
+          <div>
+            <span class="mini-label">交互实验 04</span>
+            <h3>题目数据：方差置信区间</h3>
+          </div>
+          <div class="segmented-control" role="group" aria-label="均值处理方式">
+            <button class="segment active" id="modeKnown" type="button">按题意：μ₀ = 13</button>
+            <button class="segment" id="modeUnknown" type="button">诊断：均值未知</button>
+          </div>
+        </div>
+
+        <div class="data-overview">
+          <div>
+            <span class="mini-label">16 件零件长度</span>
+            <div class="data-strip" id="dataStrip" aria-label="16 个样本数据的分布"></div>
+            <div class="data-scale"><span>12.01</span><span>12.16</span></div>
+          </div>
+          <div class="summary-stat">
+            <small>样本均值</small>
+            <strong id="dataMean">12.075</strong>
+          </div>
+          <div class="summary-stat">
+            <small>样本标准差</small>
+            <strong id="dataSd">0.0494</strong>
+          </div>
+        </div>
+
+        <div class="model-warning" id="modelWarning">
+          <span class="warning-mark">!</span>
+          <div>
+            <strong>模型一致性提醒</strong>
+            <p id="modelWarningText">样本均值 12.075 与题设均值 13 相差 0.925。主结果仍按题目要求计算，汇报时应说明这一差异。</p>
+          </div>
+        </div>
+
+        <div class="data-lab-grid">
+          <div class="canvas-stage distribution-stage">
+            <canvas id="dataChiCanvas" aria-label="卡方分布与方差置信区间"></canvas>
+          </div>
+          <div class="result-panel">
+            <span class="mini-label">计算结果</span>
+            <div class="formula-small" id="dataFormula"></div>
+            <div class="result-row">
+              <span>离差平方和</span><strong id="dataQ">13.7266</strong>
+            </div>
+            <div class="result-row">
+              <span>自由度</span><strong id="dataDf">16</strong>
+            </div>
+            <div class="result-row accent">
+              <span>σ² 的 95% 区间</span><strong id="dataVarCI">[0.476, 1.987]</strong>
+            </div>
+            <div class="result-row">
+              <span>σ 的 95% 区间</span><strong id="dataSdCI">[0.690, 1.410]</strong>
+            </div>
+            <div class="result-row">
+              <span>方差点估计</span><strong id="dataPoint">0.8579</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-shell shortest-lab" id="shortest-lab" data-present-step="11">
+        <div class="lab-head">
+          <div>
+            <span class="mini-label">交互实验 05</span>
+            <h3>等尾区间一定最短吗？</h3>
+          </div>
+          <button class="button button-small button-ghost" id="shortestReset" type="button">恢复等尾</button>
+        </div>
+        <div class="shortest-grid">
+          <div class="control-panel shortest-controls">
+            <p class="control-intro">
+              固定 95% 覆盖概率，只改变左右尾概率的分配。观察方差区间宽度是否还能变小。
+            </p>
+            <label class="field">
+              <span>左尾分配比例 <output id="tailShareValue">50%</output></span>
+              <input id="tailShare" type="range" min="1" max="99" step="1" value="50">
+            </label>
+            <div class="tail-readout">
+              <div><small>左尾概率</small><strong id="leftTailValue">2.50%</strong></div>
+              <div><small>右尾概率</small><strong id="rightTailValue">2.50%</strong></div>
+            </div>
+            <button class="button button-primary button-wide" id="shortestFind" type="button">寻找数值最短区间</button>
+          </div>
+          <div class="canvas-stage distribution-stage">
+            <canvas id="tailChiCanvas" aria-label="不同尾部概率分配下的卡方区间"></canvas>
+          </div>
+          <div class="result-panel shortest-results">
+            <span class="mini-label">当前区间</span>
+            <div class="result-row accent">
+              <span>σ² 区间</span><strong id="tailVarCI">—</strong>
+            </div>
+            <div class="result-row">
+              <span>区间宽度</span><strong id="tailWidth">—</strong>
+            </div>
+            <div class="result-row">
+              <span>等尾方案宽度</span><strong id="equalTailWidth">—</strong>
+            </div>
+            <div class="shortest-badge" id="shortestBadge">当前为等尾方案</div>
+            <p class="result-note">最短方案按 <i>σ</i>² 区间绝对宽度数值搜索，用于展示尾概率分配的影响。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-shell sample-size-lab" data-present-step="12">
+        <div class="lab-head">
+          <div>
+            <span class="mini-label">交互实验 06</span>
+            <h3>精度目标需要多少样本？</h3>
+          </div>
+          <span class="notice-pill">大样本近似</span>
+        </div>
+        <div class="sample-grid">
+          <div class="control-panel">
+            <p class="control-intro">
+              对 log(<i>χ</i>²<sub>df</sub>/df) 使用正态近似，可把 95% 相对误差目标换算为所需自由度。
+            </p>
+            <label class="field">
+              <span>σ² 的相对误差目标 <output id="precisionValue">±20%</output></span>
+              <input id="precisionTarget" type="range" min="5" max="50" step="1" value="20">
+            </label>
+            <div class="sample-formula">
+              <span>df ≈ 2 (1.96 / r)²</span>
+            </div>
+            <div class="sample-results">
+              <div><small>均值已知</small><strong id="sampleKnown">n ≈ 193</strong></div>
+              <div><small>均值未知</small><strong id="sampleUnknown">n ≈ 194</strong></div>
+            </div>
+            <p class="control-note">这是估算值。若老师要求精确解，可进一步用 χ² 分位数数值搜索。</p>
+          </div>
+          <div class="canvas-stage">
+            <canvas id="sampleSizeCanvas" aria-label="样本量与相对误差关系图"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell conclusion-section" id="conclusion" data-present-step="13">
+      <div class="section-heading">
+        <div>
+          <span class="section-number">总结</span>
+          <h2>模拟给出估计，区间表达不确定性</h2>
+        </div>
+        <span class="section-tag">Takeaways</span>
+      </div>
+      <div class="takeaway-grid">
+        <article>
+          <span>01</span>
+          <h3>概率可转化为频率</h3>
+          <p>大数定律保证模拟频率稳定到目标概率，使复杂积分可以用大量独立试验近似。</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>随机算法仍有误差</h3>
+          <p>误差按 1/√<i>n</i> 缩小，应同时报告估计值和置信范围，而不是只报告一个数。</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>区间依赖模型前提</h3>
+          <p>题目数据的中心与 13 明显不符。按题意计算的同时，应明确披露模型一致性风险。</p>
+        </article>
+        <article>
+          <span>04</span>
+          <h3>工程问题需要组合判断</h3>
+          <p>可靠性评估和方差推断都应结合工程容差、样本设计、模型假设与决策后果解释结果。</p>
+        </article>
+      </div>
+      <div class="closing-banner">
+        <p>从一万次随机试验，到一条包含真实参数的区间。</p>
+        <strong>统计不是消除不确定性，而是把它说清楚。</strong>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>西北工业大学 · 概率论与数理统计研讨课</p>
+    <p>专题一 / 专题三交互演示 · 所有数据计算均在本地浏览器完成</p>
+  </footer>
+
+  <div class="present-controls" id="presentControls" aria-hidden="true">
+    <button id="presentPrev" type="button" aria-label="上一页">←</button>
+    <span><b id="presentCurrent">1</b> / <span id="presentTotal">14</span></span>
+    <button id="presentNext" type="button" aria-label="下一页">→</button>
+    <button class="exit-present" id="presentExit" type="button">退出</button>
+  </div>
+
+  <noscript>
+    <div class="noscript">网页需要启用 JavaScript 才能运行随机模拟和图表。</div>
+  </noscript>
+</body>
+</html>
